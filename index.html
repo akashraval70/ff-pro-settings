@@ -1,0 +1,640 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FF PRO | Gaming Settings</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080910;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+/* NAVBAR */
+
+header {
+    background: rgba(15,17,30,0.96);
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #25283b;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #ff3434;
+}
+
+.logo span {
+    color: white;
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+}
+
+nav a {
+    color: #ddd;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #ff3434;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 570px;
+    padding: 120px 8%;
+    display: flex;
+    align-items: center;
+    background:
+    linear-gradient(90deg,#080910 15%,rgba(8,9,16,.8)),
+    url("images/background.jpg") center/cover no-repeat;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.tag {
+    color: #ff4545;
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin: 22px 0;
+    line-height: 1.15;
+}
+
+.hero h1 span {
+    color: #ff3434;
+}
+
+.hero p {
+    color: #aaa;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 25px;
+    background: #ff3434;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #c91e1e;
+    transform: translateY(-3px);
+}
+
+/* STATS */
+
+.stats {
+    display: flex;
+    justify-content: center;
+    gap: 70px;
+    padding: 35px 15px;
+    background: #111321;
+    text-align: center;
+}
+
+.stats h2 {
+    color: #ff4545;
+    font-size: 27px;
+}
+
+.stats p {
+    color: #999;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+/* COMMON SECTION */
+
+.section {
+    padding: 75px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+}
+
+.section-title span {
+    color: #ff3434;
+}
+
+.section-title p {
+    color: #888;
+    margin-top: 12px;
+}
+
+/* SEARCH */
+
+.search-box {
+    max-width: 600px;
+    margin: 0 auto 35px;
+    display: flex;
+    background: #171a29;
+    border: 1px solid #34384b;
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 17px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 15px;
+}
+
+.search-box button {
+    background: #ff3434;
+    border: none;
+    color: white;
+    padding: 0 22px;
+    cursor: pointer;
+}
+
+/* CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 22px;
+}
+
+.card {
+    background: #121525;
+    border: 1px solid #282c40;
+    padding: 28px;
+    border-radius: 10px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: #ff3434;
+    box-shadow: 0 10px 30px #ff34341a;
+}
+
+.card-icon {
+    font-size: 35px;
+    margin-bottom: 18px;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+    color: #ff4545;
+}
+
+.card p {
+    color: #999;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.card a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.card a:hover {
+    color: #ff4545;
+}
+
+/* FEATURED */
+
+.featured {
+    background: #101321;
+}
+
+.featured-card {
+    background: linear-gradient(120deg,#211321,#131728);
+    padding: 35px;
+    border-radius: 12px;
+    border: 1px solid #3c2639;
+}
+
+.featured-card h2 {
+    color: #ff4545;
+    margin-bottom: 15px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #101321;
+    padding: 45px 8%;
+    text-align: center;
+    border-top: 1px solid #292c3c;
+}
+
+footer h2 {
+    color: #ff4545;
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: #888;
+    font-size: 13px;
+    line-height: 2;
+}
+
+footer a {
+    color: #aaa;
+    text-decoration: none;
+    margin: 10px;
+}
+
+/* MOBILE */
+
+@media(max-width:700px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 85px 7%;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .stats {
+        gap: 25px;
+        flex-wrap: wrap;
+    }
+
+    .section {
+        padding: 55px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+    <div class="logo">FF <span>PRO</span></div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="hud.html">Custom HUD</a>
+        <a href="sensitivity.html">Sensitivity</a>
+        <a href="about.html">About</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="hero-content">
+
+        <div class="tag">THE ULTIMATE GAMING SETTINGS</div>
+
+        <h1>
+            MASTER YOUR<br>
+            <span>GAMEPLAY.</span>
+        </h1>
+
+        <p>
+            Discover professional Free Fire custom HUD
+            layouts and device-wise sensitivity settings.
+            Find your perfect settings and improve your gameplay.
+        </p>
+
+        <a href="hud.html" class="btn">EXPLORE HUD →</a>
+        <a href="sensitivity.html" class="btn">SENSITIVITY</a>
+
+    </div>
+</section>
+
+<!-- STATS -->
+
+<section class="stats">
+
+    <div>
+        <h2>HUD</h2>
+        <p>Custom Layouts</p>
+    </div>
+
+    <div>
+        <h2>100+</h2>
+        <p>Device Models (Target)</p>
+    </div>
+
+    <div>
+        <h2>PRO</h2>
+        <p>Gaming Settings</p>
+    </div>
+
+</section>
+
+<!-- SEARCH -->
+
+<section class="section">
+
+    <div class="section-title">
+        <h2>Find Your <span>Device</span></h2>
+        <p>Search your mobile model to explore its settings.</p>
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="search"
+        placeholder="Search Samsung, Vivo, Oppo...">
+        <button onclick="searchDevice()">Search</button>
+    </div>
+
+    <div id="searchResult" style="text-align:center;color:#ff4545;"></div>
+
+</section>
+
+<!-- CUSTOM HUD SECTION -->
+
+<section class="section featured">
+
+    <div class="section-title">
+        <h2>Explore <span>Custom HUD</span></h2>
+        <p>Discover custom Free Fire control layouts for different play styles.</p>
+    </div>
+
+    <div class="cards" style="grid-template-columns:minmax(0, 520px);justify-content:center;">
+        <div class="card" style="text-align:center;padding:38px 30px;">
+            <div class="card-icon">🎮</div>
+            <h3>Custom HUD Collection</h3>
+            <p>Explore 2 Finger, 3 Finger, 4 Finger and Pro HUD layouts in one place. Choose the layout that matches your play style.</p>
+            <a href="hud.html">EXPLORE CUSTOM HUD →</a>
+        </div>
+    </div>
+</section>
+
+<!-- SENSITIVITY -->
+
+<section class="section">
+
+    <div class="section-title">
+        <h2>Device <span>Sensitivity</span></h2>
+        <p>Explore settings by mobile brand.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="card-icon">📱</div>
+            <h3>Samsung</h3>
+            <p>Galaxy device settings.</p>
+            <a href="sensitivity.html">View Settings →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📱</div>
+            <h3>Vivo</h3>
+            <p>Vivo device settings.</p>
+            <a href="sensitivity.html">View Settings →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📱</div>
+            <h3>Oppo</h3>
+            <p>Oppo device settings.</p>
+            <a href="sensitivity.html">View Settings →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📱</div>
+            <h3>Realme</h3>
+            <p>Realme device settings.</p>
+            <a href="sensitivity.html">View Settings →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📱</div>
+            <h3>Redmi</h3>
+            <p>Redmi device settings.</p>
+            <a href="sensitivity.html">View Settings →</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📱</div>
+            <h3>iPhone</h3>
+            <p>Apple device settings.</p>
+            <a href="sensitivity.html">View Settings →</a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FEATURED -->
+
+<section class="section featured">
+
+    <div class="featured-card">
+        <h2>🔥 Find Your Perfect Settings</h2>
+
+        <p style="color:#aaa;line-height:1.8;margin-bottom:22px;">
+            Every device has different screen sizes and touch
+            responses. Explore settings made for different
+            mobile models and experiment to find what feels best.
+        </p>
+
+        <a href="sensitivity.html" class="btn">
+            FIND SETTINGS →
+        </a>
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>FF PRO SETTINGS</h2>
+
+    <p>
+        Your Gaming. Your Controls. Your Settings.
+    </p>
+
+    <br>
+
+    <a href="index.html">Home</a>
+    <a href="hud.html">HUD</a>
+    <a href="sensitivity.html">Sensitivity</a>
+    <a href="about.html">About</a>
+
+    <br><br>
+
+    <p>
+        © 2026 FF PRO Settings. All Rights Reserved.
+    </p>
+
+    <p>
+        Fan-made website. Not affiliated with Garena.
+    </p>
+
+</footer>
+
+<!-- Supabase JavaScript library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+// STEP 1: Replace these two placeholders with your own Supabase details.
+const SUPABASE_URL = "https://xugensqngzrrsqbebhnk.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_thaESPhiSRi7tzKVVw4aHw_tllFVcFT";
+
+let supabaseClient = null;
+
+if (
+    window.supabase &&
+    SUPABASE_URL !== "PASTE_YOUR_PROJECT_URL_HERE" &&
+    SUPABASE_PUBLISHABLE_KEY !== "PASTE_YOUR_PUBLISHABLE_KEY_HERE"
+) {
+    supabaseClient = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_PUBLISHABLE_KEY
+    );
+}
+
+async function searchDevice() {
+    const searchInput = document.getElementById("search");
+    const resultBox = document.getElementById("searchResult");
+    const device = searchInput.value.trim();
+
+    resultBox.replaceChildren();
+
+    if (!device) {
+        resultBox.textContent = "Please enter your mobile model.";
+        return;
+    }
+
+    if (!supabaseClient) {
+        resultBox.textContent =
+            "Supabase connection details are not added yet. Please add your Project URL and Publishable Key in the code.";
+        return;
+    }
+
+    resultBox.textContent = "Searching settings...";
+
+    try {
+        // Search both brand and model without allowing user text to become raw SQL.
+        const [brandResult, modelResult] = await Promise.all([
+            supabaseClient
+                .from("device_settings")
+                .select("brand, model, general, red_dot, scope_2x, scope_4x, sniper_scope, free_look")
+                .ilike("brand", `%${device}%`),
+            supabaseClient
+                .from("device_settings")
+                .select("brand, model, general, red_dot, scope_2x, scope_4x, sniper_scope, free_look")
+                .ilike("model", `%${device}%`)
+        ]);
+
+        if (brandResult.error) throw brandResult.error;
+        if (modelResult.error) throw modelResult.error;
+
+        const rows = [...(brandResult.data || []), ...(modelResult.data || [])];
+        const uniqueRows = rows.filter((row, index, self) =>
+            index === self.findIndex(item =>
+                item.brand === row.brand && item.model === row.model
+            )
+        );
+
+        resultBox.replaceChildren();
+
+        if (uniqueRows.length === 0) {
+            resultBox.textContent = "No settings found for " + device + ".";
+            return;
+        }
+
+        uniqueRows.forEach(row => {
+            const card = document.createElement("div");
+            card.style.cssText =
+                "max-width:600px;margin:18px auto;padding:22px;text-align:left;" +
+                "background:#121525;border:1px solid #ff3434;border-radius:10px;" +
+                "color:white;line-height:1.9;";
+
+            const title = document.createElement("h3");
+            title.style.color = "#ff4545";
+            title.textContent = `${row.brand || ""} ${row.model || ""}`.trim();
+            card.appendChild(title);
+
+            const settings = [
+                ["General", row.general],
+                ["Red Dot", row.red_dot],
+                ["2X Scope", row.scope_2x],
+                ["4X Scope", row.scope_4x],
+                ["Sniper Scope", row.sniper_scope],
+                ["Free Look", row.free_look]
+            ];
+
+            settings.forEach(([label, value]) => {
+                const line = document.createElement("p");
+                line.textContent = `${label}: ${value ?? "Not added"}`;
+                card.appendChild(line);
+            });
+
+            resultBox.appendChild(card);
+        });
+    } catch (error) {
+        console.error("Supabase search error:", error);
+        resultBox.textContent =
+            "Could not load settings. Check your Supabase URL, Publishable Key, table name and SELECT policy.";
+    }
+}
+
+document.getElementById("search").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        searchDevice();
+    }
+});
+</script>
+
+</body>
+</html>

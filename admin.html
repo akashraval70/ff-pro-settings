@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FF PRO | Admin Dashboard</title>
+<style>
+:root{--bg:#080910;--panel:#121522;--panel2:#171b2a;--red:#e63946;--muted:#a4a8b5;--line:#292d3b;--green:#8ee6ae}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#25121a 0,transparent 38%),var(--bg);color:#f5f6fa;font-family:Arial,sans-serif}
+.wrap{width:min(1120px,100% - 32px);margin:0 auto;padding:28px 0 50px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:25px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:13px}
+.mark{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#ff5361,#9d1725);display:grid;place-items:center;font-weight:900;font-size:20px}
+h1{font-size:21px;margin:0 0 5px;letter-spacing:.7px}
+.muted,.sub{color:var(--muted);font-size:13px}
+button{border:0;border-radius:9px;padding:12px 16px;background:linear-gradient(90deg,#e63946,#b91f31);color:white;font-weight:700;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.logout,.secondary{background:#252a39}
+.card{background:linear-gradient(145deg,#171b2a,#10131e);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px;box-shadow:0 16px 45px #0005}
+h2{font-size:18px;margin:0 0 7px}
+.status{border:1px solid #245b3a;background:#10251a;color:var(--green);border-radius:10px;padding:12px;font-size:13px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.field label{display:block;font-size:13px;color:#dfe1e8;margin:0 0 7px}
+input,select,textarea{width:100%;padding:12px;border-radius:9px;border:1px solid #34394a;background:#090c15;color:#fff;font-size:14px;outline:none}
+input:focus{border-color:var(--red);box-shadow:0 0 0 3px #e6394622}
+.full{grid-column:1/-1}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.actions button{min-width:145px}
+#notice{min-height:20px;margin-top:14px;font-size:13px;color:#ff9da5}
+#notice.ok{color:var(--green)}
+#loginPanel{max-width:430px;margin:8vh auto}
+#dashboardPanel{display:none}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:12px 9px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:#ff9da5;font-weight:700}
+.table-wrap{overflow-x:auto}
+.small-btn{padding:8px 11px;margin:2px;font-size:12px}
+.delete{background:#4a2028}
+.empty{color:var(--muted);font-size:13px;padding:14px 0}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.card{padding:17px}th,td{white-space:nowrap}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="card" id="loginPanel">
+    <div class="brand"><div class="mark">FF</div><div><h1>FF PRO SETTINGS</h1><div class="muted">ADMIN CONTROL PANEL</div></div></div>
+    <h2>Admin Login</h2><p class="sub">Sign in with your registered admin account.</p>
+    <form id="loginForm">
+      <div class="field"><label for="email">Email address</label><input id="email" type="email" autocomplete="username" required placeholder="Enter admin email"></div>
+      <div class="field" style="margin-top:14px"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Enter password"></div>
+      <button id="loginButton" type="submit" style="width:100%;margin-top:20px">LOGIN TO DASHBOARD</button>
+    </form>
+    <p id="loginMessage" role="status"></p>
+  </section>
+
+  <section id="dashboardPanel">
+    <header>
+      <div class="brand"><div class="mark">FF</div><div><h1>FF PRO ADMIN</h1><div class="muted" id="signedInAs">Admin dashboard</div></div></div>
+      <button class="logout" id="logoutButton" type="button">LOG OUT</button>
+    </header>
+    <div class="status">✓ Admin access confirmed — database management enabled.</div>
+
+    <section class="card">
+      <h2 id="formHeading">Add New Mobile</h2>
+      <p class="sub">Enter the device details and its sensitivity values.</p>
+      <form id="deviceForm">
+        <div class="grid">
+          <div class="field"><label for="brand">Mobile Brand</label><input id="brand" required placeholder="e.g. Samsung"></div>
+          <div class="field"><label for="model">Mobile Model</label><input id="model" required placeholder="e.g. Galaxy S24"></div>
+          <div class="field"><label for="general">General (0–200)</label><input id="general" type="number" min="0" max="200" required></div>
+          <div class="field"><label for="red_dot">Red Dot (0–200)</label><input id="red_dot" type="number" min="0" max="200" required></div>
+          <div class="field"><label for="scope_2x">2X Scope (0–200)</label><input id="scope_2x" type="number" min="0" max="200" required></div>
+          <div class="field"><label for="scope_4x">4X Scope (0–200)</label><input id="scope_4x" type="number" min="0" max="200" required></div>
+          <div class="field"><label for="sniper_scope">Sniper Scope (0–200)</label><input id="sniper_scope" type="number" min="0" max="200" required></div>
+          <div class="field"><label for="free_look">Free Look (0–200)</label><input id="free_look" type="number" min="0" max="200" required></div>
+          <div class="field full"><label for="hud_image_url">HUD Image URL (optional)</label><input id="hud_image_url" type="url" placeholder="https://..."></div>
+        </div>
+        <div class="actions">
+          <button id="saveButton" type="submit">ADD MOBILE</button>
+          <button id="cancelEdit" class="secondary" type="button" hidden>Cancel Edit</button>
+        </div>
+        <p id="formMessage" role="status"></p>
+      </form>
+    </section>
+
+
+    <section class="card" id="hudManager">
+      <h2 id="hudFormHeading">Add Custom HUD</h2>
+      <p class="sub">Upload a HUD image and choose whether it belongs to the 2, 3 or 4 finger category.</p>
+      <form id="hudForm">
+        <div class="grid">
+          <div class="field">
+            <label for="hud_category">Finger Layout</label>
+            <select id="hud_category" required>
+              <option value="">Select layout</option>
+              <option value="2 Finger">2 Finger</option>
+              <option value="3 Finger">3 Finger</option>
+              <option value="4 Finger">4 Finger</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="hud_title">HUD Title</label>
+            <input id="hud_title" required maxlength="90" placeholder="e.g. Balanced 3 Finger HUD">
+          </div>
+          <div class="field full">
+            <label for="hud_description">Description</label>
+            <textarea id="hud_description" rows="3" maxlength="500" placeholder="Add a short description for this layout"></textarea>
+          </div>
+          <div class="field full">
+            <label for="hud_code">HUD Share Code (optional)</label>
+            <textarea id="hud_code" rows="2" maxlength="300" placeholder="Paste the Free Fire HUD share code here"></textarea>
+            <small class="sub">Paste the exact share code generated by Free Fire. Visitors can copy it from the public HUD page.</small>
+          </div>
+          <div class="field full">
+            <label for="hud_image_file">HUD Image</label>
+            <input id="hud_image_file" type="file" accept="image/jpeg,image/png,image/webp">
+            <small class="sub">JPG, PNG or WebP. Maximum 5 MB. Choose an image when adding a HUD; during edit, leave it empty to keep the current image.</small>
+            <img id="hudImagePreview" alt="HUD image preview" hidden style="display:none;max-width:100%;max-height:260px;object-fit:contain;margin-top:12px;border:1px solid var(--line);border-radius:10px;padding:6px;background:#0b0d15">
+          </div>
+        </div>
+        <div class="actions">
+          <button id="saveHudButton" type="submit">ADD HUD</button>
+          <button id="cancelHudEdit" class="secondary" type="button" hidden>Cancel Edit</button>
+        </div>
+        <p id="hudFormMessage" role="status"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Custom HUD Management</h2>
+      <p class="sub">HUD layouts saved in your database.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Category</th><th>Title</th><th>Share Code</th><th>Image</th><th>Actions</th></tr></thead>
+          <tbody id="hudRows"><tr><td colspan="4">Loading HUD layouts...</td></tr></tbody>
+        </table>
+      </div>
+      <p id="hudListMessage" class="muted"></p>
+    </section>
+
+    <section class="card">
+      <h2>Device Management</h2>
+      <p class="sub">Devices currently saved in your Supabase database.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Brand</th><th>Model</th><th>General</th><th>Red Dot</th><th>Actions</th></tr></thead>
+          <tbody id="deviceRows"><tr><td colspan="5">Loading devices...</td></tr></tbody>
+        </table>
+      </div>
+      <p id="listMessage" class="muted"></p>
+    </section>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://xugensqngzrrsqbebhnk.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_thaESPhiSRi7tzKVVw4aHw_tllFVcFT";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+const loginPanel = document.getElementById("loginPanel");
+const dashboardPanel = document.getElementById("dashboardPanel");
+const loginMessage = document.getElementById("loginMessage");
+const formMessage = document.getElementById("formMessage");
+const deviceForm = document.getElementById("deviceForm");
+const deviceRows = document.getElementById("deviceRows");
+let editingId = null;
+
+async function checkAdmin(user) {
+  const {data,error} = await db.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
+  if(error) throw error;
+  return Boolean(data);
+}
+function showDashboard(email) {
+  loginPanel.style.display = "none";
+  dashboardPanel.style.display = "block";
+  document.getElementById("signedInAs").textContent = "Signed in as " + email;
+  loadDevices();
+  loadHuds();
+}
+function showMessage(element,text,ok=false) {
+  element.textContent = text;
+  element.className = ok ? "ok" : "";
+}
+function getFormData() {
+  const fields = ["general","red_dot","scope_2x","scope_4x","sniper_scope","free_look"];
+  const record = {
+    brand:document.getElementById("brand").value.trim(),
+    model:document.getElementById("model").value.trim(),
+    hud_image_url:document.getElementById("hud_image_url").value.trim() || null
+  };
+  for (const field of fields) {
+    const value = Number(document.getElementById(field).value);
+    if (!Number.isInteger(value) || value < 0 || value > 200) {
+      throw new Error("Enter a whole number from 0 to 200 for every sensitivity field.");
+    }
+    record[field] = value;
+  }
+  return record;
+}
+function resetForm() {
+  editingId = null;
+  deviceForm.reset();
+  document.getElementById("formHeading").textContent = "Add New Mobile";
+  document.getElementById("saveButton").textContent = "ADD MOBILE";
+  document.getElementById("cancelEdit").hidden = true;
+  showMessage(formMessage,"");
+}
+async function loadDevices() {
+  deviceRows.replaceChildren();
+  const loading = document.createElement("tr");
+  const loadingCell = document.createElement("td");
+  loadingCell.colSpan = 5;
+  loadingCell.textContent = "Loading devices...";
+  loading.appendChild(loadingCell);
+  deviceRows.appendChild(loading);
+
+  const {data,error} = await db.from("device_settings")
+    .select("id,brand,model,general,red_dot,scope_2x,scope_4x,sniper_scope,free_look,hud_image_url")
+    .order("brand",{ascending:true});
+  if(error) {
+    deviceRows.replaceChildren();
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+    cell.colSpan = 5;
+    cell.textContent = "Could not load devices: " + error.message;
+    row.appendChild(cell);
+    deviceRows.appendChild(row);
+    return;
+  }
+  deviceRows.replaceChildren();
+  if(!data || data.length === 0) {
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+    cell.colSpan = 5;
+    cell.textContent = "No devices added yet.";
+    row.appendChild(cell);
+    deviceRows.appendChild(row);
+    return;
+  }
+  for(const item of data) {
+    const row = document.createElement("tr");
+    for(const value of [item.brand,item.model,item.general,item.red_dot]) {
+      const cell = document.createElement("td");
+      cell.textContent = value ?? "";
+      row.appendChild(cell);
+    }
+    const actionCell = document.createElement("td");
+    const edit = document.createElement("button");
+    edit.type = "button";
+    edit.className = "small-btn secondary";
+    edit.textContent = "EDIT";
+    edit.addEventListener("click",()=>startEdit(item));
+    const del = document.createElement("button");
+    del.type = "button";
+    del.className = "small-btn delete";
+    del.textContent = "DELETE";
+    del.addEventListener("click",()=>deleteDevice(item.id,item.brand,item.model));
+    actionCell.append(edit,del);
+    row.appendChild(actionCell);
+    deviceRows.appendChild(row);
+  }
+}
+function startEdit(item) {
+  editingId = item.id;
+  for(const field of ["brand","model","general","red_dot","scope_2x","scope_4x","sniper_scope","free_look","hud_image_url"]) {
+    document.getElementById(field).value = item[field] ?? "";
+  }
+  document.getElementById("formHeading").textContent = "Edit Mobile";
+  document.getElementById("saveButton").textContent = "SAVE CHANGES";
+  document.getElementById("cancelEdit").hidden = false;
+  showMessage(formMessage,"Editing " + item.brand + " " + item.model,true);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+deviceForm.addEventListener("submit",async event=>{
+  event.preventDefault();
+  try {
+    const record = getFormData();
+    const wasEditing = Boolean(editingId);
+    const saveButton = document.getElementById("saveButton");
+    saveButton.disabled = true;
+    const result = editingId
+      ? await db.from("device_settings").update(record).eq("id",editingId).select()
+      : await db.from("device_settings").insert(record).select();
+    if(result.error) throw result.error;
+    resetForm();
+    showMessage(formMessage,wasEditing ? "Mobile updated successfully." : "Mobile added successfully.",true);
+    await loadDevices();
+    saveButton.disabled = false;
+  } catch(error) {
+    showMessage(formMessage,error.message || "Could not save mobile.");
+    document.getElementById("saveButton").disabled = false;
+  }
+});
+document.getElementById("cancelEdit").addEventListener("click",resetForm);
+async function deleteDevice(id,brand,model) {
+  if(!confirm("Delete " + brand + " " + model + "? This cannot be undone.")) return;
+  const {error} = await db.from("device_settings").delete().eq("id",id);
+  if(error) {
+    showMessage(document.getElementById("listMessage"),"Delete failed: " + error.message);
+    return;
+  }
+  showMessage(document.getElementById("listMessage"),"Device deleted.",true);
+  await loadDevices();
+}
+
+let editingHudId = null;
+let currentHudImageUrl = null;
+let previewObjectUrl = null;
+
+const hudForm = document.getElementById("hudForm");
+const hudRows = document.getElementById("hudRows");
+const hudFileInput = document.getElementById("hud_image_file");
+const hudPreview = document.getElementById("hudImagePreview");
+const hudFormMessage = document.getElementById("hudFormMessage");
+
+function hudMessage(message, ok=false) {
+  hudFormMessage.textContent = message;
+  hudFormMessage.className = ok ? "ok" : "";
+}
+
+function clearHudPreview() {
+  if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl);
+  previewObjectUrl = null;
+  hudPreview.removeAttribute("src");
+  hudPreview.hidden = true;
+  hudPreview.style.display = "none";
+}
+
+hudFileInput.addEventListener("change", () => {
+  clearHudPreview();
+  const file = hudFileInput.files && hudFileInput.files[0];
+  if (!file) {
+    if (currentHudImageUrl) {
+      hudPreview.src = currentHudImageUrl;
+      hudPreview.hidden = false;
+      hudPreview.style.display = "block";
+    }
+    return;
+  }
+  if (!["image/jpeg","image/png","image/webp"].includes(file.type)) {
+    hudMessage("Please choose a JPG, PNG or WebP image.");
+    hudFileInput.value = "";
+    return;
+  }
+  if (file.size > 5 * 1024 * 1024) {
+    hudMessage("Image is larger than 5 MB. Please choose a smaller image.");
+    hudFileInput.value = "";
+    return;
+  }
+  previewObjectUrl = URL.createObjectURL(file);
+  hudPreview.src = previewObjectUrl;
+  hudPreview.hidden = false;
+  hudPreview.style.display = "block";
+  hudMessage("Image selected. Preview ready.", true);
+});
+
+async function loadHuds() {
+  hudRows.replaceChildren();
+  const loadingRow = document.createElement("tr");
+  const loadingCell = document.createElement("td");
+  loadingCell.colSpan = 5;
+  loadingCell.textContent = "Loading HUD layouts...";
+  loadingRow.appendChild(loadingCell);
+  hudRows.appendChild(loadingRow);
+
+  const {data,error} = await db.from("hud_layouts")
+    .select("id,category,title,description,image_url,hud_code,created_at")
+    .order("created_at",{ascending:false});
+  if (error) {
+    hudRows.replaceChildren();
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+    cell.colSpan = 5;
+    cell.textContent = "Could not load HUDs: " + error.message + " — check that the hud_layouts table and policies have been created.";
+    row.appendChild(cell);
+    hudRows.appendChild(row);
+    return;
+  }
+
+  hudRows.replaceChildren();
+  if (!data || data.length === 0) {
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+    cell.colSpan = 5;
+    cell.textContent = "No HUD layouts added yet.";
+    row.appendChild(cell);
+    hudRows.appendChild(row);
+    return;
+  }
+
+  data.forEach(item => {
+    const row = document.createElement("tr");
+    [item.category,item.title].forEach(value => {
+      const cell = document.createElement("td");
+      cell.textContent = value || "";
+      row.appendChild(cell);
+    });
+    const codeCell = document.createElement("td");
+    codeCell.textContent = item.hud_code ? "Added" : "—";
+    row.appendChild(codeCell);
+    const imageCell = document.createElement("td");
+    if (item.image_url) {
+      const image = document.createElement("img");
+      image.src = item.image_url;
+      image.alt = item.title + " preview";
+      image.loading = "lazy";
+      image.style.cssText = "width:76px;height:58px;object-fit:cover;border-radius:6px;border:1px solid var(--line)";
+      imageCell.appendChild(image);
+    } else imageCell.textContent = "No image";
+    row.appendChild(imageCell);
+
+    const actions = document.createElement("td");
+    const edit = document.createElement("button");
+    edit.type = "button";
+    edit.className = "small-btn secondary";
+    edit.textContent = "EDIT";
+    edit.addEventListener("click",() => startHudEdit(item));
+    const del = document.createElement("button");
+    del.type = "button";
+    del.className = "small-btn delete";
+    del.textContent = "DELETE";
+    del.addEventListener("click",() => deleteHud(item));
+    actions.append(edit,del);
+    row.appendChild(actions);
+    hudRows.appendChild(row);
+  });
+}
+
+function startHudEdit(item) {
+  editingHudId = item.id;
+  currentHudImageUrl = item.image_url || null;
+  document.getElementById("hud_category").value = item.category || "";
+  document.getElementById("hud_title").value = item.title || "";
+  document.getElementById("hud_description").value = item.description || "";
+  document.getElementById("hud_code").value = item.hud_code || "";
+  hudFileInput.value = "";
+  clearHudPreview();
+  if (currentHudImageUrl) {
+    hudPreview.src = currentHudImageUrl;
+    hudPreview.hidden = false;
+    hudPreview.style.display = "block";
+  }
+  document.getElementById("hudFormHeading").textContent = "Edit Custom HUD";
+  document.getElementById("saveHudButton").textContent = "SAVE HUD CHANGES";
+  document.getElementById("cancelHudEdit").hidden = false;
+  hudMessage("Editing " + item.title,true);
+  document.getElementById("hudManager").scrollIntoView({behavior:"smooth"});
+}
+
+function resetHudForm() {
+  editingHudId = null;
+  currentHudImageUrl = null;
+  hudForm.reset();
+  clearHudPreview();
+  document.getElementById("hudFormHeading").textContent = "Add Custom HUD";
+  document.getElementById("saveHudButton").textContent = "ADD HUD";
+  document.getElementById("cancelHudEdit").hidden = true;
+  hudMessage("");
+}
+document.getElementById("cancelHudEdit").addEventListener("click",resetHudForm);
+
+async function uploadHudImage(file) {
+  const safeName = file.name.toLowerCase().replace(/[^a-z0-9._-]+/g,"-").replace(/^-+|-+$/g,"");
+  const path = `${Date.now()}-${Math.random().toString(36).slice(2,8)}-${safeName || "hud-image"}`;
+  const {error} = await db.storage.from("hud-images").upload(path,file,{
+    cacheControl:"3600",
+    upsert:false,
+    contentType:file.type
+  });
+  if (error) throw error;
+  const {data} = db.storage.from("hud-images").getPublicUrl(path);
+  return data.publicUrl;
+}
+
+hudForm.addEventListener("submit",async event => {
+  event.preventDefault();
+  const button = document.getElementById("saveHudButton");
+  button.disabled = true;
+  const wasEditing = Boolean(editingHudId);
+  try {
+    const category = document.getElementById("hud_category").value;
+    const title = document.getElementById("hud_title").value.trim();
+    const description = document.getElementById("hud_description").value.trim();
+    const hudCode = document.getElementById("hud_code").value.trim();
+    const file = hudFileInput.files && hudFileInput.files[0];
+    if (!category || !title) throw new Error("Select a finger layout and enter a HUD title.");
+    if (!wasEditing && !file) throw new Error("Please choose a HUD image before adding the layout.");
+
+    let imageUrl = currentHudImageUrl;
+    if (file) imageUrl = await uploadHudImage(file);
+    if (!imageUrl) throw new Error("A HUD image is required.");
+
+    const record = {category,title,description,image_url:imageUrl,hud_code:hudCode || null};
+    const result = wasEditing
+      ? await db.from("hud_layouts").update(record).eq("id",editingHudId).select()
+      : await db.from("hud_layouts").insert(record).select();
+    if (result.error) throw result.error;
+
+    resetHudForm();
+    hudMessage(wasEditing ? "HUD updated successfully." : "HUD added successfully.",true);
+    await loadHuds();
+  } catch(error) {
+    hudMessage(error.message || "Could not save HUD layout.");
+  } finally {
+    button.disabled = false;
+  }
+});
+
+async function deleteHud(item) {
+  if (!confirm(`Delete "${item.title}"? This will remove the HUD record. The stored image file may remain in Storage.`)) return;
+  const {error} = await db.from("hud_layouts").delete().eq("id",item.id);
+  if (error) {
+    document.getElementById("hudListMessage").textContent = "Delete failed: " + error.message;
+    return;
+  }
+  document.getElementById("hudListMessage").textContent = "HUD deleted.";
+  await loadHuds();
+}
+
+
+document.getElementById("loginForm").addEventListener("submit",async event=>{
+  event.preventDefault();
+  loginMessage.textContent = "";
+  const button = document.getElementById("loginButton");
+  button.disabled = true;
+  button.textContent = "CHECKING...";
+  try {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const {data,error} = await db.auth.signInWithPassword({email,password});
+    if(error) throw error;
+    if(!(await checkAdmin(data.user))) {
+      await db.auth.signOut();
+      throw new Error("This account is not registered in admin_users.");
+    }
+    showDashboard(data.user.email || email);
+  } catch(error) {
+    loginMessage.textContent = error.message || "Login failed.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "LOGIN TO DASHBOARD";
+  }
+});
+document.getElementById("logoutButton").addEventListener("click",async()=>{
+  await db.auth.signOut();
+  resetForm();
+  dashboardPanel.style.display = "none";
+  loginPanel.style.display = "block";
+  document.getElementById("password").value = "";
+  loginMessage.textContent = "You have logged out.";
+});
+(async()=>{
+  const {data} = await db.auth.getSession();
+  if(data.session?.user) {
+    try {
+      if(await checkAdmin(data.session.user)) showDashboard(data.session.user.email || "");
+      else await db.auth.signOut();
+    } catch(error) {
+      console.error("Session/admin verification error:",error);
+    }
+  }
+})();
+</script>
+</body>
+</html>
